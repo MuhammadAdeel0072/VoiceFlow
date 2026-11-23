@@ -1,0 +1,55 @@
+/* VoiceFlow — responsive.css
+ * Breakpoints: 1024px, 900px, 640px.
+ * Sidebar collapses below ~900px; single-column mobile layout below 640px.
+ */
+
+@media (max-width: 1024px) {
+  .workspace-grid {
+    grid-template-columns: minmax(0, 1fr) 280px;
+    gap: 16px;
+  }
+  .settings-panel { top: 80px; }
+}
+
+@media (max-width: 900px) {
+  .workspace-grid { grid-template-columns: minmax(0, 1fr); }
+  .settings-panel { position: static; order: 2; }
+  .header-note { display: none; }
+  .workspace { padding: 18px; }
+  .nav-inner { padding: 12px 18px 0; }
+  .header-inner { padding: 12px 18px; }
+}
+
+@media (max-width: 640px) {
+  body { font-size: 15px; }
+  .workspace { padding: 14px; }
+  .panel, .settings-panel, .history-section { padding: 18px 16px; }
+  .brand-tag { display: none; }
+  .brand-name { font-size: 1.2rem; }
+  .compat-badge { font-size: 0.7rem; padding: 4px 9px; }
+
+  .nav-inner { gap: 6px; padding: 10px 14px 0; }
+  .nav-tab { padding: 10px 14px 11px; flex: 1; align-items: center; text-align: center; }
+  .nav-tab-sub { display: none; }
+
+  .playback { gap: 6px; }
+  .playback .btn { flex: 1 1 30%; padding: 9px 10px; }
+  .btn--play { flex: 1 1 100%; }
+
+  .mic-area { flex-direction: column; align-items: stretch; }
+  .mic-button { justify-content: center; width: 100%; }
+  .mic-visual { min-width: 0; width: 100%; }
+
+  .button-row .btn { flex: 1 1 45%; }
+  .counter-hint { display: none; }
+
+  .history-item { flex-direction: column; gap: 10px; }
+  .history-actions { width: 100%; }
+  .history-actions .btn { flex: 1; }
+  .history-controls { width: 100%; }
+  .history-controls select { flex: 1; }
+
+  .toast-container { left: 14px; right: 14px; bottom: 14px; max-width: none; }
+  .modal-actions { flex-direction: column-reverse; }
+  .modal-actions .btn { width: 100%; }
+}

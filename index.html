@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="VoiceFlow — two-way voice conversion: text-to-speech and speech-to-text, entirely in your browser.">
+  <meta name="color-scheme" content="dark">
+  <title>VoiceFlow — Text to Speech &amp; Speech to Text</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Cpath d='M8 13v6M13 10v12M18 7v18M23 12v8' stroke='white' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body>
+  <a class="skip-link" href="#workspace">Skip to workspace</a>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="30" height="30" role="img" aria-label="VoiceFlow logo">
+            <rect width="32" height="32" rx="8" fill="#0f766e"/>
+            <path d="M8 13v6M13 10v12M18 7v18M23 12v8" stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">VoiceFlow</span>
+          <span class="brand-tag">Text &harr; Speech, in your browser</span>
+        </span>
+      </div>
+      <div class="header-right">
+        <span id="compat-badge" class="compat-badge compat-badge--ok" title="Browser capability status">Checking browser&hellip;</span>
+        <span class="header-note">100% local &middot; no uploads</span>
+      </div>
+    </div>
+  </header>
+
+  <div id="compat-warning" class="compat-warning" role="alert" hidden></div>
+
+  <nav class="feature-nav" aria-label="VoiceFlow features">
+    <div class="nav-inner" role="tablist" aria-label="Choose a feature">
+      <button id="nav-tts" class="nav-tab is-active" role="tab" aria-selected="true" aria-controls="panel-tts" type="button">
+        <span class="nav-tab-icon" aria-hidden="true">&#128483;</span>
+        <span class="nav-tab-label">Text-to-Speech</span>
+        <span class="nav-tab-sub">Listen to your text</span>
+      </button>
+      <button id="nav-stt" class="nav-tab" role="tab" aria-selected="false" aria-controls="panel-stt" type="button">
+        <span class="nav-tab-icon" aria-hidden="true">&#127908;</span>
+        <span class="nav-tab-label">Speech-to-Text</span>
+        <span class="nav-tab-sub">Speak &amp; transcribe</span>
+      </button>
+    </div>
+  </nav>
+
+  <main id="workspace" class="workspace">
+    <div class="workspace-grid">
+
+      <!-- ======================= TTS PANEL ======================= -->
+      <section id="panel-tts" class="panel" role="tabpanel" aria-labelledby="nav-tts">
+        <div class="panel-head">
+          <h1>Text-to-Speech</h1>
+          <p class="panel-desc">Type or paste text, pick a voice, and listen. Long text is split into sentences and read in order.</p>
+        </div>
+
+        <label class="field-label" for="tts-input">Your text</label>
+        <textarea id="tts-input" rows="9" placeholder="Type or paste text here to hear it spoken aloud — an article, a paragraph, notes, anything. Press Ctrl+Enter (Cmd+Enter on Mac) to play."></textarea>
+
+        <div class="counter-row">
+          <span><strong id="tts-char-count">0</strong> characters</span>
+          <span><strong id="tts-word-count">0</strong> words</span>
+          <span class="counter-hint">Ctrl+Enter to play</span>
+        </div>
+
+        <div class="button-row" role="group" aria-label="Text actions">
+          <button id="btn-sample-text" class="btn btn--ghost" type="button">Load sample text</button>
+          <button id="btn-paste-tts" class="btn btn--ghost" type="button">Paste from clipboard</button>
+          <button id="btn-copy-tts" class="btn btn--ghost" type="button">Copy text</button>
+          <button id="btn-clear-tts" class="btn btn--ghost btn--danger-ghost" type="button">Clear</button>
+        </div>
+
+        <div class="playback" role="group" aria-label="Speech playback controls">
+          <button id="btn-play" class="btn btn--primary btn--play" type="button">&#9654; Play speech</button>
+          <button id="btn-pause" class="btn" type="button" disabled>Pause</button>
+          <button id="btn-resume" class="btn" type="button" disabled>Resume</button>
+          <button id="btn-stop" class="btn" type="button" disabled>Stop</button>
+          <button id="btn-replay" class="btn" type="button" disabled>Replay</button>
+        </div>
+
+        <p id="tts-status" class="status-line" aria-live="polite">Ready. Enter some text and press Play.</p>
+
+        <div id="tts-progress" class="progress" role="progressbar" aria-label="Speech progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden>
+          <div id="tts-progress-fill" class="progress-fill"></div>
+        </div>
+      </section>
+
+      <!-- ======================= STT PANEL ======================= -->
+      <section id="panel-stt" class="panel" role="tabpanel" aria-labelledby="nav-stt" hidden>
+        <div class="panel-head">
+          <h1>Speech-to-Text</h1>
+          <p class="panel-desc">Press Start, speak into your microphone, and watch your words appear live. Final text is editable.</p>
+        </div>
+
+        <div class="mic-area">
+          <button id="btn-mic-start" class="mic-button" type="button" aria-label="Start recording">
+            <span class="mic-icon" aria-hidden="true">&#127908;</span>
+            <span class="mic-label">Start recording</span>
+          </button>
+          <button id="btn-mic-stop" class="btn btn--danger" type="button" disabled>Stop recording</button>
+        </div>
+
+        <div id="mic-visual" class="mic-visual" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+
+        <p id="mic-status" class="status-line" aria-live="polite">Microphone idle. Press Start recording when ready.</p>
+
+        <label class="field-label" for="stt-interim">Live transcription <span class="field-hint">(interim — still being recognised)</span></label>
+        <div id="stt-interim" class="interim-box" aria-live="polite"></div>
+
+        <label class="field-label" for="stt-final">Final transcription <span class="field-hint">(editable)</span></label>
+        <textarea id="stt-final" rows="8" placeholder="Your final transcription will appear here. You can edit it directly."></textarea>
+
+        <div class="counter-row">
+          <span><strong id="stt-word-count">0</strong> words</span>
+        </div>
+
+        <div class="button-row" role="group" aria-label="Transcription actions">
+          <button id="btn-copy-stt" class="btn btn--ghost" type="button">Copy transcription</button>
+          <button id="btn-clear-stt" class="btn btn--ghost btn--danger-ghost" type="button">Clear</button>
+          <button id="btn-send-to-tts" class="btn btn--primary" type="button">Send to Text-to-Speech &rarr;</button>
+        </div>
+      </section>
+
+      <!-- ======================= SETTINGS SIDEBAR ======================= -->
+      <aside class="settings-panel" aria-label="Voice settings">
+        <h2>Voice settings</h2>
+        <p class="settings-intro">Saved automatically in this browser.</p>
+
+        <div class="field">
+          <label for="voice-select">Voice</label>
+          <select id="voice-select"></select>
+        </div>
+
+        <div class="field">
+          <label for="tts-lang-select">Speech language</label>
+          <select id="tts-lang-select">
+            <option value="all">All languages</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="rate-range">Speed <output id="rate-value" for="rate-range">1.0&times;</output></label>
+          <input id="rate-range" type="range" min="0.5" max="2" step="0.1" value="1">
+          <div class="range-ends"><span>0.5&times; slow</span><span>2.0&times; fast</span></div>
+        </div>
+
+        <div class="field">
+          <label for="pitch-range">Pitch <output id="pitch-value" for="pitch-range">1.0</output></label>
+          <input id="pitch-range" type="range" min="0" max="2" step="0.1" value="1">
+          <div class="range-ends"><span>0 low</span><span>2 high</span></div>
+        </div>
+
+        <div class="field">
+          <label for="volume-range">Volume <output id="volume-value" for="volume-range">100%</output></label>
+          <input id="volume-range" type="range" min="0" max="100" step="1" value="100">
+          <div class="range-ends"><span>0% mute</span><span>100%</span></div>
+        </div>
+
+        <div class="field">
+          <label for="setting-recog-lang">Recognition language</label>
+          <select id="setting-recog-lang">
+            <option value="en-US">English (US)</option>
+            <option value="en-GB">English (UK)</option>
+            <option value="en-PK">English (Pakistan)</option>
+            <option value="ur-PK">Urdu (Pakistan)</option>
+            <option value="hi-IN">Hindi (India)</option>
+            <option value="ar-SA">Arabic (Saudi Arabia)</option>
+            <option value="es-ES">Spanish (Spain)</option>
+            <option value="fr-FR">French (France)</option>
+            <option value="de-DE">German (Germany)</option>
+            <option value="zh-CN">Chinese (Mandarin)</option>
+          </select>
+        </div>
+
+        <button id="btn-reset-settings" class="btn btn--ghost" type="button">Restore default settings</button>
+
+        <p id="settings-note" class="settings-note">Recognition language support depends on your browser and operating system — not every language works in every browser. Speech recognition in Chrome uses a network service; text-to-speech voices vary by device.</p>
+      </aside>
+    </div>
+
+    <!-- ======================= HISTORY ======================= -->
+    <section class="history-section" aria-labelledby="history-heading">
+      <div class="history-head">
+        <div>
+          <h2 id="history-heading">History</h2>
+          <p class="panel-desc">Saved locally in this browser only — up to 50 recent items.</p>
+        </div>
+        <div class="history-controls">
+          <label class="visually-hidden" for="history-filter">Filter history</label>
+          <select id="history-filter">
+            <option value="all">All history</option>
+            <option value="tts">Text-to-Speech</option>
+            <option value="stt">Speech-to-Text</option>
+          </select>
+          <button id="btn-clear-history" class="btn btn--danger-ghost" type="button">Clear all history</button>
+        </div>
+      </div>
+      <p id="history-empty" class="empty-state">No history yet. Play some text or record speech and it will appear here.</p>
+      <ul id="history-list" class="history-list"></ul>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p><strong>VoiceFlow</strong> — two-way voice conversion, entirely in your browser. Text and speech never leave your device except for Chrome's cloud speech-recognition service when you use Speech-to-Text.</p>
+    <p>Best in Chrome or Edge on desktop. Text-to-Speech also works in Firefox; Speech-to-Text does not. Microphone access requires localhost or HTTPS.</p>
+  </footer>
+
+  <!-- Confirm modal -->
+  <div id="confirm-modal" class="modal-backdrop" hidden>
+    <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-message">
+      <h2 id="confirm-title">Are you sure?</h2>
+      <p id="confirm-message"></p>
+      <div class="modal-actions">
+        <button id="confirm-no" class="btn" type="button">Cancel</button>
+        <button id="confirm-yes" class="btn btn--danger" type="button">Yes, clear it</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="js/utilities.js"></script>
+  <script src="js/voice-settings.js"></script>
+  <script src="js/speech-synthesis.js"></script>
+  <script src="js/speech-recognition.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
